@@ -145,6 +145,23 @@ const filterByDateRange = async (req, res) => {
   }
 };
 
+const paginateNotes = async (req, res) => {
+  try {
+    const page = parseInt(req.query.page) || 1;
+    const limit = parseInt(req.query.limit) || 10;
+    const skip = (page - 1) * limit;
+    const total = await Note.countDocuments();
+    const totalPages = Math.ceil(total / limit);
+    const notes = await Note.find().skip(skip).limit(limit);
+    res.status(200).json({
+      success: true, message: "Notes fetched successfully", data: notes,
+      pagination: { total, page, limit, totalPages, hasNextPage: page < totalPages, hasPrevPage: page > 1 }
+    });
+  } catch (error) {
+    res.status(500).json({ success: false, message: error.message, data: null });
+  }
+};
+
 const getNoteById = async (req, res) => {
   try {
     const { id } = req.params;
@@ -214,4 +231,4 @@ const deleteNote = async (req, res) => {
   }
 };
 
-module.exports = { createNote, createBulkNotes, deleteBulkNotes, getAllNotes, getNotesByCategory, getNotesByStatus, getNoteSummary, filterNotes, getPinnedNotes, filterByCategory, filterByDateRange, getNoteById, replaceNote, updateNote, deleteNote };
+module.exports = { createNote, createBulkNotes, deleteBulkNotes, getAllNotes, getNotesByCategory, getNotesByStatus, getNoteSummary, filterNotes, getPinnedNotes, filterByCategory, filterByDateRange, paginateNotes, getNoteById, replaceNote, updateNote, deleteNote };
