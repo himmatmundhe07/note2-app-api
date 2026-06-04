@@ -107,6 +107,30 @@ const filterNotes = async (req, res) => {
   }
 };
 
+const getPinnedNotes = async (req, res) => {
+  try {
+    const filter = { isPinned: true };
+    if (req.query.category) filter.category = req.query.category;
+    const notes = await Note.find(filter);
+    res.status(200).json({ success: true, message: "Pinned notes fetched successfully", count: notes.length, data: notes });
+  } catch (error) {
+    res.status(500).json({ success: false, message: error.message, data: null });
+  }
+};
+
+const filterByCategory = async (req, res) => {
+  try {
+    const { name } = req.query;
+    if (!name) {
+      return res.status(400).json({ success: false, message: "Query param 'name' is required", data: null });
+    }
+    const notes = await Note.find({ category: name });
+    res.status(200).json({ success: true, message: `Notes filtered by category: ${name}`, count: notes.length, data: notes });
+  } catch (error) {
+    res.status(500).json({ success: false, message: error.message, data: null });
+  }
+};
+
 const getNoteById = async (req, res) => {
   try {
     const { id } = req.params;
@@ -176,4 +200,4 @@ const deleteNote = async (req, res) => {
   }
 };
 
-module.exports = { createNote, createBulkNotes, deleteBulkNotes, getAllNotes, getNotesByCategory, getNotesByStatus, getNoteSummary, filterNotes, getPinnedNotes, getNoteById, replaceNote, updateNote, deleteNote };
+module.exports = { createNote, createBulkNotes, deleteBulkNotes, getAllNotes, getNotesByCategory, getNotesByStatus, getNoteSummary, filterNotes, getPinnedNotes, filterByCategory, getNoteById, replaceNote, updateNote, deleteNote };
