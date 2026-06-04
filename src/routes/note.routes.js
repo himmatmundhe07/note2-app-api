@@ -2,7 +2,7 @@
 const router = express.Router();
 const {
   createNote, createBulkNotes, deleteBulkNotes, getAllNotes,
-  getNotesByCategory, getNotesByStatus, getNoteSummary, filterNotes, getPinnedNotes, filterByCategory, getNoteById,
+  getNotesByCategory, getNotesByStatus, getNoteSummary, filterNotes, getPinnedNotes, filterByCategory, filterByDateRange, getNoteById,
   replaceNote, updateNote, deleteNote
 } = require('../controllers/note.controller');
 
@@ -15,6 +15,7 @@ router.get('/status/:isPinned', getNotesByStatus);
 router.get('/filter', filterNotes);
 router.get('/filter/pinned', getPinnedNotes);
 router.get('/filter/category', filterByCategory);
+router.get('/filter/date-range', filterByDateRange);
 router.get('/:id/summary', getNoteSummary);
 router.get('/:id', getNoteById);
 router.put('/:id', replaceNote);
