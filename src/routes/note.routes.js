@@ -1,6 +1,6 @@
 ﻿const express = require('express');
 const router = express.Router();
-const { createNote, createBulkNotes, deleteBulkNotes, getAllNotes, getNotesByCategory, getNotesByStatus, getNoteById, replaceNote, updateNote, deleteNote } = require('../controllers/note.controller');
+const { createNote, createBulkNotes, deleteBulkNotes, getAllNotes, getNotesByCategory, getNotesByStatus, getNoteSummary, getNoteById, replaceNote, updateNote, deleteNote } = require('../controllers/note.controller');
 
 router.post('/bulk', createBulkNotes);
 router.delete('/bulk', deleteBulkNotes);
@@ -8,6 +8,7 @@ router.post('/', createNote);
 router.get('/', getAllNotes);
 router.get('/category/:category', getNotesByCategory);
 router.get('/status/:isPinned', getNotesByStatus);
+router.get('/:id/summary', getNoteSummary);
 router.get('/:id', getNoteById);
 router.put('/:id', replaceNote);
 router.patch('/:id', updateNote);
