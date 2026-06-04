@@ -48,6 +48,23 @@ const getAllNotes = async (req, res) => {
   }
 };
 
+const getNotesByCategory = async (req, res) => {
+  try {
+    const { category } = req.params;
+    const validCategories = ["work", "personal", "study"];
+    if (!validCategories.includes(category)) {
+      return res.status(400).json({ success: false, message: "Invalid category. Allowed: work, personal, study", data: null });
+    }
+    const notes = await Note.find({ category });
+    if (notes.length === 0) {
+      return res.status(404).json({ success: false, message: `No notes found for category: ${category}`, data: null });
+    }
+    res.status(200).json({ success: true, message: `Notes fetched for category: ${category}`, count: notes.length, data: notes });
+  } catch (error) {
+    res.status(500).json({ success: false, message: error.message, data: null });
+  }
+};
+
 const getNoteById = async (req, res) => {
   try {
     const { id } = req.params;
@@ -117,4 +134,4 @@ const deleteNote = async (req, res) => {
   }
 };
 
-module.exports = { createNote, createBulkNotes, deleteBulkNotes, getAllNotes, getNoteById, replaceNote, updateNote, deleteNote };
+module.exports = { createNote, createBulkNotes, deleteBulkNotes, getAllNotes, getNotesByCategory, getNoteById, replaceNote, updateNote, deleteNote };
