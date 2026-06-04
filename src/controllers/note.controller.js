@@ -95,6 +95,18 @@ const getNoteSummary = async (req, res) => {
   }
 };
 
+const filterNotes = async (req, res) => {
+  try {
+    const filter = {};
+    if (req.query.category) filter.category = req.query.category;
+    if (req.query.isPinned !== undefined) filter.isPinned = req.query.isPinned === "true";
+    const notes = await Note.find(filter);
+    res.status(200).json({ success: true, message: "Notes fetched successfully", count: notes.length, data: notes });
+  } catch (error) {
+    res.status(500).json({ success: false, message: error.message, data: null });
+  }
+};
+
 const getNoteById = async (req, res) => {
   try {
     const { id } = req.params;
@@ -164,4 +176,4 @@ const deleteNote = async (req, res) => {
   }
 };
 
-module.exports = { createNote, createBulkNotes, deleteBulkNotes, getAllNotes, getNotesByCategory, getNotesByStatus, getNoteSummary, getNoteById, replaceNote, updateNote, deleteNote };
+module.exports = { createNote, createBulkNotes, deleteBulkNotes, getAllNotes, getNotesByCategory, getNotesByStatus, getNoteSummary, filterNotes, getNoteById, replaceNote, updateNote, deleteNote };
