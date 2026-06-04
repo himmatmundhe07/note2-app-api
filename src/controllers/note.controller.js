@@ -176,4 +176,4 @@ const deleteNote = async (req, res) => {
   }
 };
 
-module.exports = { createNote, createBulkNotes, deleteBulkNotes, getAllNotes, getNotesByCategory, getNotesByStatus, getNoteSummary, filterNotes, getNoteById, replaceNote, updateNote, deleteNote };
+module.exports = { createNote, createBulkNotes, deleteBulkNotes, getAllNotes, getNotesByCategory, getNotesByStatus, getNoteSummary, filterNotes, getPinnedNotes, getNoteById, replaceNote, updateNote, deleteNote };
